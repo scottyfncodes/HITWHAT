@@ -71,6 +71,9 @@ export function CaddieTab() {
           <button type="button" class="step big" aria-label="Minus 5" onClick={() => setDistance(stepDist(distDisplay, -5, u.distance))}>
             −5
           </button>
+          <button type="button" class="step fine-step" aria-label="Minus 1" onClick={() => setDistance(stepDist(distDisplay, -1, u.distance))}>
+            −1
+          </button>
           <div class="distance-input-wrap">
             <NumberField
               id="distance"
@@ -85,16 +88,11 @@ export function CaddieTab() {
             />
             <span class="distance-unit">{distanceLabel(u.distance)}</span>
           </div>
+          <button type="button" class="step fine-step" aria-label="Plus 1" onClick={() => setDistance(stepDist(distDisplay, 1, u.distance))}>
+            +1
+          </button>
           <button type="button" class="step big" aria-label="Plus 5" onClick={() => setDistance(stepDist(distDisplay, 5, u.distance))}>
             +5
-          </button>
-        </div>
-        <div class="nudge">
-          <button type="button" class="chip" aria-label="Minus 1" onClick={() => setDistance(stepDist(distDisplay, -1, u.distance))}>
-            −1
-          </button>
-          <button type="button" class="chip" aria-label="Plus 1" onClick={() => setDistance(stepDist(distDisplay, 1, u.distance))}>
-            +1
           </button>
         </div>
         {range?.green && (
@@ -122,6 +120,9 @@ export function CaddieTab() {
         clubStat={stat}
         learned={result.status === 'ok' && learned.has(result.club.id)}
         usePersonalLine
+        shot={shot}
+        pin={pin}
+        handedness={profile.handedness}
       />
 
       <Conditions shot={shot} update={update} pin={pin} setPin={setPin} units={u} profile={profile} request={request} />

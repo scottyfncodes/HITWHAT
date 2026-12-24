@@ -231,7 +231,7 @@ test.describe('bag, settings and persistence', () => {
 });
 
 test.describe('round', () => {
-  test('play 18 holes in a few taps each, with feedback, then a summary', async ({ page }) => {
+  test('play 18 holes in a few taps each, with feedback, then a summary', async ({ page, isMobile }) => {
     await seed(page);
     await page.goto('./');
     await page.getByTestId('start-round').click();
@@ -252,6 +252,12 @@ test.describe('round', () => {
     await expect(page.getByTestId('hole-number')).toHaveText('Hole 2');
     await expect(page.getByTestId('hole-feedback')).toContainText('Hole 1: Bogey');
     await expect(page.getByTestId('hole-feedback')).toContainText('+1 through 1');
+    // With feedback showing, the next score is still in reach without scrolling.
+    if (isMobile) {
+      const buttons = (await strokes.boundingBox())!;
+      const bar = (await page.getByTestId('save-hole').boundingBox())!;
+      expect(buttons.y + buttons.height).toBeLessThanOrEqual(bar.y);
+    }
 
     // The round survives a reload mid-round (offline-safe, saved on every tap).
     await page.reload();

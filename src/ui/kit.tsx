@@ -240,6 +240,7 @@ export function Trend({
         <text x={pad.l} y={y(lo) + 12} class="trend-axis">
           {format(Math.min(...ys))}
         </text>
+        <path d={`${d} L${x(last).toFixed(1)},${y(lo).toFixed(1)} L${x(0).toFixed(1)},${y(lo).toFixed(1)} Z`} class="trend-area" />
         <path d={d} class="trend-line" vector-effect="non-scaling-stroke" />
         {points.map((p, i) => (
           <g key={i} onClick={() => setSel(i === sel ? null : i)} class="trend-hit">
@@ -256,6 +257,14 @@ export function Trend({
       </figcaption>
     </figure>
   );
+}
+
+/** A score written the way it goes on a card: circled under par, boxed over it, doubled for two or more. */
+export function ScoreMark({ strokes, par }: { strokes: number | null; par: number }) {
+  if (strokes === null) return <span class="mark">·</span>;
+  const d = strokes - par;
+  const shape = d < 0 ? ' circle' : d > 0 ? ' box' : '';
+  return <span class={`mark${shape}${Math.abs(d) > 1 ? ' twice' : ''}`}>{strokes}</span>;
 }
 
 /** Format an epoch-ms date compactly, e.g. "Oct 4". */

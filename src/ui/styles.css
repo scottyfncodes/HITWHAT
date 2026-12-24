@@ -1,73 +1,115 @@
-/* HitWhat — "What do I hit here?" Calm, golf-specific, readable in the sun. One accent, big numbers, thumb-first. */
+/* HitWhat — "What do I hit here?" The golfer stands on the course: scenes behind the answers,
+   scorecard paper and leaderboard plates around them. Readable in the sun, big numbers, thumb-first. */
 
+@font-face {
+  font-family: 'Hepta Slab';
+  src: url('./fonts/hepta-slab.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+/* Dark is the course at last light; light is the same course at midday, printed on scorecard stock. */
 :root {
-  --bg: #0b100d;
-  --bg-2: #0f1611;
-  --raised: #141c17;
-  --raised-2: #1b251f;
-  --line: #26322b;
-  --text: #f2f4ef;
-  --text-2: #a9b5ad;
-  --text-3: #87958c;
-  --accent: #5fd38d;
-  --accent-ink: #062112;
-  --accent-soft: rgb(95 211 141 / 0.14);
-  --flag: #f2c14e;
-  --green: #1f4a32;
-  --good: #5fd38d;
-  --ok: #a9b5ad;
-  --watch: #f2b84b;
-  --bad: #ff7d6e;
-  --radius: 20px;
-  --radius-sm: 14px;
+  --bg: #0a1512;
+  --bg-2: #0d1b17;
+  --raised: #12231d;
+  --raised-2: #1a2f27;
+  --line: #29423a;
+  --text: #f6f1e2;
+  --text-2: #b3beb0;
+  --text-3: #92a093;
+  --accent: #6cce87;
+  --accent-deep: #2f7f4c;
+  --accent-ink: #06200f;
+  --accent-soft: rgb(108 206 135 / 0.13);
+  --flag: #f6c544;
+  --good: #6cce87;
+  --ok: #b3beb0;
+  --watch: #f3b64c;
+  --bad: #ff8a76;
+  --board: #0c3a28;
+  --scene-fade: 24%;
+  --sky-veil: rgb(6 18 20 / 0.5);
+  --sky-veil-deep: rgb(6 18 20 / 0.42);
+  --turf-rough: #294a26;
+  --turf-fringe: #3d6b34;
+  --turf-green: #569049;
+  --water: #3c6d84;
+  --sand: #cdb283;
+  --lift: 0 1px 0 rgb(255 240 200 / 0.06) inset, 0 10px 24px -14px rgb(0 0 0 / 0.7);
+  --press: 0 2px 0 var(--accent-deep), 0 10px 20px -10px rgb(0 0 0 / 0.8);
+  --radius: 14px;
+  --radius-sm: 10px;
   --tap: 48px;
   --tabbar: 64px;
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Hepta Slab', Rockwell, 'Roboto Slab', Georgia, serif;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
-    --bg: #f5f5f0;
-    --bg-2: #eeefe8;
-    --raised: #ffffff;
-    --raised-2: #f1f3ee;
-    --line: #d9ddd4;
-    --text: #0c140f;
-    --text-2: #46534b;
-    --text-3: #5c6a61;
-    --accent: #0e7442;
-    --accent-ink: #ffffff;
-    --accent-soft: rgb(14 116 66 / 0.1);
-    --flag: #d99a00;
-    --green: #cfe8d6;
-    --good: #0e7442;
-    --ok: #46534b;
-    --watch: #9a5f00;
-    --bad: #c0362c;
+    --bg: #f1ecdd;
+    --bg-2: #e8e2cf;
+    --raised: #fffdf5;
+    --raised-2: #f4efe0;
+    --line: #d8cfb6;
+    --text: #14241a;
+    --text-2: #435146;
+    --text-3: #5d6757;
+    --accent: #0c673c;
+    --accent-deep: #084a2b;
+    --accent-ink: #fffdf5;
+    --accent-soft: rgb(12 103 60 / 0.1);
+    --flag: #e0a017;
+    --good: #0c673c;
+    --ok: #435146;
+    --watch: #875200;
+    --bad: #b3301f;
+    --board: #0f4a30;
+  --scene-fade: 0%;
+  --sky-veil: rgb(226 240 246 / 0.62);
+  --sky-veil-deep: rgb(224 238 243 / 0.72);
+    --turf-rough: #56803a;
+    --turf-fringe: #74a34c;
+    --turf-green: #93c266;
+    --water: #4f8fb5;
+    --sand: #ecd9ae;
+    --lift: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(72 58 20 / 0.1), 0 6px 18px -8px rgb(72 58 20 / 0.22);
+    --press: 0 2px 0 var(--accent-deep), 0 8px 16px -8px rgb(8 60 34 / 0.55);
     color-scheme: light;
   }
 }
 
 :root[data-theme='light'] {
-  --bg: #f5f5f0;
-  --bg-2: #eeefe8;
-  --raised: #ffffff;
-  --raised-2: #f1f3ee;
-  --line: #d9ddd4;
-  --text: #0c140f;
-  --text-2: #46534b;
-  --text-3: #5c6a61;
-  --accent: #0e7442;
-  --accent-ink: #ffffff;
-  --accent-soft: rgb(14 116 66 / 0.1);
-  --flag: #d99a00;
-  --green: #cfe8d6;
-  --good: #0e7442;
-  --ok: #46534b;
-  --watch: #9a5f00;
-  --bad: #c0362c;
+  --bg: #f1ecdd;
+  --bg-2: #e8e2cf;
+  --raised: #fffdf5;
+  --raised-2: #f4efe0;
+  --line: #d8cfb6;
+  --text: #14241a;
+  --text-2: #435146;
+  --text-3: #5d6757;
+  --accent: #0c673c;
+  --accent-deep: #084a2b;
+  --accent-ink: #fffdf5;
+  --accent-soft: rgb(12 103 60 / 0.1);
+  --flag: #e0a017;
+  --good: #0c673c;
+  --ok: #435146;
+  --watch: #875200;
+  --bad: #b3301f;
+  --board: #0f4a30;
+  --scene-fade: 0%;
+  --sky-veil: rgb(226 240 246 / 0.62);
+  --sky-veil-deep: rgb(224 238 243 / 0.72);
+  --turf-rough: #56803a;
+  --turf-fringe: #74a34c;
+  --turf-green: #93c266;
+  --water: #4f8fb5;
+  --sand: #ecd9ae;
+  --lift: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(72 58 20 / 0.1), 0 6px 18px -8px rgb(72 58 20 / 0.22);
+  --press: 0 2px 0 var(--accent-deep), 0 8px 16px -8px rgb(8 60 34 / 0.55);
   color-scheme: light;
 }
 
@@ -142,6 +184,7 @@ p {
   padding: 0 16px calc(var(--tabbar) + 28px + env(safe-area-inset-bottom));
 }
 
+/* Clear over the course picture; solid once the page scrolls beneath it. */
 .topbar {
   position: sticky;
   top: 0;
@@ -149,10 +192,15 @@ p {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: calc(8px + env(safe-area-inset-top)) 0 8px;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  margin: 0 -16px;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.topbar.scrolled {
+  background: var(--bg);
+  border-bottom-color: var(--line);
 }
 
 .topbar .icon-btn {
@@ -181,14 +229,14 @@ p {
 .wordmark {
   font-family: var(--display);
   font-weight: 800;
-  letter-spacing: 0.08em;
-  font-size: 20px;
+  letter-spacing: 0.02em;
+  font-size: 19px;
   line-height: 1;
   white-space: nowrap;
 }
 
 .wordmark-lg {
-  font-size: 34px;
+  font-size: 28px;
 }
 
 .wordmark-accent {
@@ -201,7 +249,7 @@ p {
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--raised);
   color: var(--text-2);
@@ -225,9 +273,7 @@ p {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   padding: 6px max(8px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-right));
-  background: color-mix(in srgb, var(--bg-2) 92%, transparent);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background: var(--bg-2);
   border-top: 1px solid var(--line);
 }
 
@@ -242,11 +288,25 @@ p {
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.01em;
-  border-radius: 12px;
+  border-radius: 0;
+  position: relative;
 }
 
 .tab.on {
   color: var(--accent);
+}
+
+/* A small pennant hangs over the tab you are on. */
+.tab.on::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 26px;
+  height: 5px;
+  margin-left: -13px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
 }
 
 .tab.on .icon {
@@ -279,8 +339,8 @@ p {
 .stat-label {
   margin: 0;
   font-size: 13px;
-  font-weight: 750;
-  letter-spacing: 0.09em;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-2);
 }
@@ -327,6 +387,7 @@ p {
   display: grid;
   gap: 12px;
   min-width: 0;
+  box-shadow: var(--lift);
 }
 
 details.card > summary {
@@ -386,8 +447,8 @@ details.card > summary .muted {
 
 .section-title h2 {
   font-size: 13px;
-  font-weight: 750;
-  letter-spacing: 0.09em;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-2);
 }
@@ -426,12 +487,13 @@ details.card > summary .muted {
   gap: 8px;
   min-height: 52px;
   padding: 12px 20px;
-  border-radius: 16px;
+  border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--raised-2);
   font-weight: 700;
   font-size: 17px;
   text-decoration: none;
+  box-shadow: var(--lift);
 }
 
 .btn.primary {
@@ -439,11 +501,15 @@ details.card > summary .muted {
   border-color: transparent;
   color: var(--accent-ink);
   min-height: 56px;
-  font-size: 18px;
+  font-size: 17px;
+  font-family: var(--display);
+  box-shadow: var(--press);
+  margin-bottom: 2px;
 }
 
 .btn.ghost {
   background: transparent;
+  box-shadow: none;
 }
 
 .btn.accent {
@@ -462,7 +528,7 @@ details.card > summary .muted {
   min-height: 44px;
   padding: 8px 14px;
   font-size: 15px;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 
 .btn.wide {
@@ -494,7 +560,13 @@ label:active,
   filter: brightness(0.9);
 }
 
-.btn:active:not(:disabled),
+/* The main button is a solid block: pressing it takes up its depth. */
+.btn.primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--accent-deep);
+}
+
+.btn:not(.primary):active:not(:disabled),
 .icon-btn:active,
 .round-pill:active,
 .cond-chip:active {
@@ -577,7 +649,7 @@ details.card > summary:active {
 .chip {
   min-height: var(--tap);
   padding: 8px 8px;
-  border-radius: 13px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--raised-2);
   font-size: 16px;
@@ -589,6 +661,7 @@ details.card > summary:active {
   background: var(--accent);
   border-color: transparent;
   color: var(--accent-ink);
+  box-shadow: 0 1px 0 var(--accent-deep);
 }
 
 .chip.danger {
@@ -633,7 +706,7 @@ details.card > summary:active {
 .step {
   width: var(--tap);
   height: var(--tap);
-  border-radius: 14px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--raised-2);
   font-size: 24px;
@@ -660,7 +733,7 @@ details.card > summary:active {
   width: 100%;
   min-height: var(--tap);
   padding: 10px 14px;
-  border-radius: 13px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--bg);
   font-size: 17px;
@@ -752,10 +825,10 @@ select.text-input,
   display: inline-flex;
   align-items: center;
   min-height: 26px;
-  padding: 2px 10px;
-  border-radius: 999px;
+  padding: 2px 8px;
+  border-radius: 6px;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -810,6 +883,7 @@ select.text-input,
   border: 1px solid var(--line);
   min-width: 0;
   text-align: left;
+  box-shadow: var(--lift);
 }
 
 .stat-label {
@@ -818,7 +892,7 @@ select.text-input,
 
 .stat-value {
   font-family: var(--display);
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -846,12 +920,15 @@ select.text-input,
   text-align: center;
   gap: 10px;
   padding: 28px 18px;
-  border: 1px dashed var(--line);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--lift);
 }
 
 .empty h2 {
-  font-size: 19px;
+  font-size: 18px;
+  font-family: var(--display);
 }
 
 .empty-icon {
@@ -890,6 +967,10 @@ select.text-input,
   stroke: var(--line);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
+}
+
+.trend-area {
+  fill: var(--accent-soft);
 }
 
 .trend-line {
@@ -931,25 +1012,25 @@ select.text-input,
 /* ---------- Welcome ---------- */
 
 .welcome {
-  max-width: 560px;
+  max-width: 640px;
   margin: 0 auto;
-  min-height: 100dvh;
   display: grid;
-  align-content: space-between;
-  gap: 28px;
-  padding: calc(32px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+  align-content: start;
+  gap: 18px;
+  padding: 0 20px calc(28px + env(safe-area-inset-bottom));
 }
 
 .welcome-top {
   display: grid;
-  gap: 14px;
+  gap: 16px;
+  padding: calc(26px + env(safe-area-inset-top)) 20px 0;
 }
 
 .welcome h1 {
   font-family: var(--display);
-  font-size: clamp(36px, 10vw, 48px);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-size: clamp(38px, 11.4vw, 52px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   font-weight: 800;
 }
 
@@ -958,13 +1039,15 @@ select.text-input,
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 16px;
+  gap: 0;
 }
 
 .welcome-list li {
   display: flex;
   gap: 14px;
   align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
 }
 
 .welcome-list strong {
@@ -983,7 +1066,7 @@ select.text-input,
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -993,23 +1076,139 @@ select.text-input,
   gap: 10px;
 }
 
+.welcome .scene-page {
+  margin-top: 0;
+}
+
+/* ---------- The course ---------- */
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.scene-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--raised-2);
+}
+
+.scene-art > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Clears the sky behind the words. */
+.scene-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--sky-veil), transparent 62%);
+}
+
+.scene-art img {
+  object-fit: cover;
+}
+
+.scene-live {
+  opacity: 0;
+  transition: opacity 0.45s ease-out;
+}
+
+.scene-live.on {
+  opacity: 1;
+}
+
+/* Runs edge to edge from the very top of the screen, under the bar, and dissolves into the page. */
+.scene-page {
+  height: clamp(320px, 58dvh, 540px);
+  margin: calc(-70px - env(safe-area-inset-top)) -16px 0;
+}
+
+.scene-page::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--scene-fade);
+  z-index: -1;
+  background: linear-gradient(transparent, var(--bg));
+}
+
+.welcome .scene-page {
+  margin: 0 -20px;
+}
+
+.scene-title {
+  display: grid;
+  gap: 6px;
+  padding: calc(84px + env(safe-area-inset-top)) 20px 0;
+}
+
+.scene .eyebrow,
+.scene .hole-meta,
+.scene .stat-label,
+.scene .hole-score small {
+  color: var(--text);
+}
+
+.scene-hole {
+  /* Takes what is left once the strip, the last hole's feedback, the score buttons and the action bar have
+     their room (466px together), so a score is always one tap away. */
+  height: calc(clamp(196px, 100dvh - 466px - env(safe-area-inset-top) - env(safe-area-inset-bottom), 326px) + env(safe-area-inset-top));
+}
+
+.scene-hole .hole-head {
+  padding: calc(70px + env(safe-area-inset-top)) 18px 0;
+}
+
+.scene-hole .scene-art::after {
+  background: linear-gradient(var(--sky-veil-deep) 45%, transparent 82%);
+}
+
+@media (max-width: 359px) {
+  .scene-hole .hole-meta {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 680px) {
+  .scene-page {
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .scene-page {
+    height: 300px;
+  }
+
+  .scene-hole {
+    height: 250px;
+  }
+}
+
 /* ---------- Round ---------- */
 
 .hero-start {
   display: grid;
   gap: 12px;
-  padding: 22px 18px;
-  border-radius: 24px;
-  background: var(--raised);
-  border: 1px solid var(--line);
 }
 
 .hero-start h1 {
   font-family: var(--display);
-  font-size: clamp(30px, 8.5vw, 38px);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  font-size: clamp(31px, 9vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   font-weight: 800;
+}
+
+.hero-start > .lede {
+  margin-top: -6px;
 }
 
 .round-list,
@@ -1050,7 +1249,7 @@ select.text-input,
 .round-score,
 .swing-tempo {
   font-family: var(--display);
-  font-size: 28px;
+  font-size: 25px;
   font-weight: 800;
   min-width: 52px;
   font-variant-numeric: tabular-nums;
@@ -1087,18 +1286,18 @@ select.text-input,
 .hole-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 12px;
   padding: 4px 2px 0;
 }
 
 .hole-number {
   font-family: var(--display);
-  font-size: clamp(44px, 13vw, 60px);
-  font-weight: 850;
-  letter-spacing: -0.03em;
+  font-size: clamp(38px, 11.5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .hole-meta {
@@ -1116,26 +1315,28 @@ select.text-input,
 
 .hole-score strong {
   font-family: var(--display);
-  font-size: 40px;
-  font-weight: 850;
+  font-size: 34px;
+  font-weight: 800;
   line-height: 1;
-  color: var(--accent);
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .hole-score small {
   font-size: 13px;
+  white-space: nowrap;
   color: var(--text-3);
 }
 
 .hole-strip {
   display: flex;
-  gap: 6px;
+  gap: 3px;
   overflow-x: auto;
-  padding: 2px 2px 6px;
-  margin: 0 -16px;
-  padding-left: 16px;
-  padding-right: 16px;
+  padding: 6px 16px;
+  margin: -16px -16px 0;
+  position: relative;
+  background: var(--board);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.1) inset, 0 6px 14px -8px rgb(0 0 0 / 0.5);
   scrollbar-width: none;
   scroll-snap-type: x proximity;
 }
@@ -1147,47 +1348,99 @@ select.text-input,
 .hole-dot {
   flex: none;
   width: 44px;
-  min-height: 52px;
+  min-height: 54px;
   display: grid;
-  align-content: center;
+  align-content: space-between;
   justify-items: center;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--raised);
+  gap: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.2);
+  color: #f6f1e2;
   scroll-snap-align: center;
-  padding: 2px 0;
+  padding: 4px 0 5px;
 }
 
 .hole-dot small {
   font-size: 11px;
-  color: var(--text-3);
-  font-weight: 650;
+  color: #d5e2d2;
+  font-weight: 700;
 }
 
 .hole-dot span {
+  font-family: var(--display);
   font-weight: 800;
-  font-size: 17px;
-  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  line-height: 1;
 }
 
 .hole-dot.on {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent) inset;
+  box-shadow: 0 0 0 2px var(--flag) inset;
 }
 
-.hole-dot.under span,
+/* Played holes hang a painted plate, like the board behind the eighteenth. */
+.hole-dot:is(.under, .even, .over, .over2) {
+  background: #fbf6e6;
+  color: #1b2a20;
+}
+
+.hole-dot:is(.under, .even, .over, .over2) small {
+  color: #5a6455;
+}
+
+.hole-dot.under .mark {
+  color: #0c673c;
+}
+
+.hole-dot.over .mark {
+  color: #875200;
+}
+
+.hole-dot.over2 .mark {
+  color: #b3301f;
+}
+
 .sc-score .under {
   color: var(--accent);
 }
 
-.hole-dot.over span,
 .sc-score .over {
   color: var(--watch);
 }
 
-.hole-dot.over2 span,
 .sc-score .over2 {
   color: var(--bad);
+}
+
+/* Circle under par, box over it, doubled for two or more: the way it is written on a card. */
+.mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75em;
+  height: 1.75em;
+  line-height: 1;
+}
+
+.mark.circle,
+.mark.box {
+  border: 1.5px solid currentColor;
+}
+
+.mark.circle {
+  border-radius: 50%;
+}
+
+.mark.box {
+  border-radius: 2px;
+}
+
+.mark.twice::after {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  border: 1.5px solid currentColor;
+  border-radius: inherit;
 }
 
 .feedback {
@@ -1236,23 +1489,48 @@ select.text-input,
 
 .score-btn {
   min-height: 64px;
-  border-radius: 16px;
+  padding: 0;
+  border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--raised-2);
   font-family: var(--display);
-  font-size: 28px;
+  font-size: 23px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+  box-shadow: var(--lift);
+  display: grid;
+  place-items: center;
 }
 
 .score-btn.is-par {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
 }
 
+/* The shape shows on the score you chose; until then the numbers stay plain. */
+.score-btn:not(.on) .mark {
+  border-color: transparent;
+}
+
+.score-btn:not(.on) .mark::after {
+  display: none;
+}
+
+.score-btn.on .mark {
+  animation: mark-in 0.28s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+@keyframes mark-in {
+  from {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
 .score-btn.on {
   background: var(--accent);
   color: var(--accent-ink);
   border-color: transparent;
+  box-shadow: 0 2px 0 var(--accent-deep);
 }
 
 .score-adjust {
@@ -1309,11 +1587,11 @@ select.text-input,
   display: flex;
   gap: 10px;
   padding: 10px;
-  margin: 0 -10px;
-  border-radius: 22px;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  margin: 0 -6px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.45);
 }
 
 .round-footer {
@@ -1452,10 +1730,23 @@ select.text-input,
 .summary-hero {
   display: grid;
   gap: 6px;
-  padding: 20px 18px;
-  border-radius: 24px;
+  padding: 0 18px 18px;
+  border-radius: var(--radius);
+  overflow: hidden;
   background: var(--raised);
   border: 1px solid var(--line);
+  box-shadow: var(--lift);
+}
+
+/* A score-only round has no picture, so it brings its own top edge. */
+.summary-hero > .eyebrow:first-child {
+  padding-top: 18px;
+}
+
+.summary-scene {
+  height: 218px;
+  margin: 0 -18px 8px;
+  padding: 16px 18px;
 }
 
 .summary-score {
@@ -1466,10 +1757,10 @@ select.text-input,
 
 .summary-score strong {
   font-family: var(--display);
-  font-size: 88px;
+  font-size: 76px;
   line-height: 0.95;
-  font-weight: 850;
-  letter-spacing: -0.04em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1477,6 +1768,7 @@ select.text-input,
   font-size: 28px;
   font-weight: 800;
   color: var(--accent);
+  font-family: var(--display);
 }
 
 .summary-score small {
@@ -1489,6 +1781,43 @@ select.text-input,
   font-size: 17px;
   color: var(--text-2);
   font-weight: 600;
+}
+
+/* Ruled like a card: the holes in a band, hairlines between columns. */
+.scorecard {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sc-row > * + * {
+  border-left: 1px solid var(--line);
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+}
+
+.sc-row > :first-child {
+  padding-left: 6px;
+}
+
+.sc-row + .sc-row {
+  border-top: 1px solid var(--line);
+}
+
+.sc-head {
+  background: var(--board);
+}
+
+.sc-row.sc-score > :first-child {
+  font-family: var(--font);
+  font-weight: 700;
+}
+
+.sc-row.sc-head > *,
+.sc-row.sc-head > :first-child {
+  color: #eaf0df;
+  font-weight: 700;
 }
 
 .insight-list {
@@ -1516,10 +1845,10 @@ select.text-input,
 
 .sc-row {
   display: grid;
-  grid-template-columns: 46px repeat(9, minmax(0, 1fr));
+  grid-template-columns: 48px repeat(9, minmax(0, 1fr));
   text-align: center;
   font-size: 15px;
-  min-height: 30px;
+  min-height: 32px;
   align-items: center;
 }
 
@@ -1538,7 +1867,8 @@ select.text-input,
 
 .sc-score {
   font-weight: 800;
-  font-size: 17px;
+  font-size: 15px;
+  font-family: var(--display);
 }
 
 /* ---------- Caddie ---------- */
@@ -1573,8 +1903,8 @@ select.text-input,
 
 .distance-row {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 10px;
+  grid-template-columns: 52px 44px minmax(0, 1fr) 44px 52px;
+  gap: 6px;
   align-items: center;
 }
 
@@ -1587,7 +1917,7 @@ select.text-input,
   width: 100%;
   height: 72px;
   padding: 0 56px 0 14px;
-  border-radius: 16px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--bg);
   font-family: var(--display);
@@ -1596,6 +1926,7 @@ select.text-input,
   text-align: center;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.14) inset;
 }
 
 .distance-input::placeholder {
@@ -1609,18 +1940,16 @@ select.text-input,
 
 .distance-unit {
   position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
+  right: 0;
+  top: auto;
+  transform: none;
   color: var(--text-3);
   font-weight: 700;
   pointer-events: none;
-}
-
-.nudge {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  left: 0;
+  bottom: 5px;
+  text-align: center;
+  font-size: 12px;
 }
 
 .green-chips {
@@ -1638,11 +1967,56 @@ select.text-input,
 .hero {
   display: grid;
   gap: 6px;
-  padding: 20px 18px 18px;
-  border-radius: 24px;
+  padding: 0 18px 18px;
+  border-radius: var(--radius);
+  overflow: hidden;
   background: var(--raised);
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
   animation: rise 0.2s ease-out;
+}
+
+/* The shot, seen from behind the ball. The answer is written across its sky. */
+.shot-view {
+  height: 338px;
+  margin: 0 -18px 4px;
+  padding: 14px 18px;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.shot-view-empty {
+  height: 300px;
+}
+
+.shot-view .hero-distance,
+.shot-view .hero-kicker,
+.shot-view .hero-swing {
+  color: var(--text);
+}
+
+.shot-view .hero-distance {
+  letter-spacing: 0.02em;
+}
+
+.shot-view .hero-distance strong {
+  font-family: var(--display);
+  font-size: 20px;
+}
+
+.shot-view .pill {
+  background: var(--raised);
+}
+
+.scene-note {
+  position: absolute;
+  left: 18px;
+  bottom: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fffdf0;
+  text-shadow: 0 0 3px rgb(6 24 12 / 0.9), 0 1px 8px rgb(6 24 12 / 0.9);
 }
 
 .hero-top {
@@ -1682,17 +2056,21 @@ select.text-input,
 
 .hero-club {
   font-family: var(--display);
-  font-size: clamp(50px, 15vw, 72px);
-  line-height: 0.95;
-  font-weight: 850;
-  letter-spacing: -0.035em;
+  font-size: clamp(42px, 13.4vw, 60px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
-  margin-top: 4px;
+  margin-top: 0;
+}
+
+.hero-club.long {
+  font-size: clamp(29px, 8.6vw, 40px);
 }
 
 .hero-swing {
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--accent);
 }
@@ -1715,6 +2093,7 @@ select.text-input,
   background: var(--raised-2);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
+  border: 1px solid var(--line);
 }
 
 .hero-stats dt {
@@ -1728,7 +2107,7 @@ select.text-input,
 .hero-stats dd {
   margin: 2px 0 0;
   font-family: var(--display);
-  font-size: 30px;
+  font-size: 27px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1.05;
@@ -1748,14 +2127,19 @@ select.text-input,
 .hero-empty {
   gap: 10px;
   border-color: var(--line);
+  padding-bottom: 0;
 }
 
 .hero-ask {
   font-family: var(--display);
-  font-size: 30px;
+  font-size: 27px;
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
+}
+
+.hero-empty > .btn {
+  margin: 6px 0 16px;
 }
 
 .hero-invalid {
@@ -1766,7 +2150,7 @@ select.text-input,
   font-size: 13px;
   font-weight: 750;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   white-space: nowrap;
 }
 
@@ -1821,11 +2205,14 @@ select.text-input,
 
 .pin-green {
   display: grid;
-  grid-template-columns: repeat(3, 44px);
+  grid-template-columns: repeat(3, 46px);
   grid-template-rows: repeat(3, 44px);
-  padding: 8px;
-  border-radius: 50%;
-  background: var(--green);
+  padding: 12px 16px;
+  border-radius: 47% 53% 49% 51% / 53% 46% 54% 47%;
+  border: 7px solid var(--turf-fringe);
+  background: repeating-linear-gradient(94deg, rgb(255 255 255 / 0.09) 0 11px, transparent 11px 22px), var(--turf-green);
+  box-shadow: 0 0 0 6px var(--turf-rough), 0 -10px 18px -10px rgb(0 0 0 / 0.35) inset;
+  margin: 6px;
 }
 
 .pin-cell {
@@ -1842,11 +2229,12 @@ select.text-input,
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--text) 30%, transparent);
+  background: rgb(6 28 12 / 0.45);
 }
 
 .pin-cell.on {
-  background: color-mix(in srgb, var(--bg) 40%, transparent);
+  background: rgb(6 28 12 / 0.42);
+  color: #f6c544;
 }
 
 .pin-caption {
@@ -1886,6 +2274,18 @@ select.text-input,
   place-items: center;
 }
 
+.tp-water {
+  fill: var(--water);
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 1;
+}
+
+.tp-sand {
+  fill: var(--sand);
+  stroke: rgb(70 50 10 / 0.3);
+  stroke-width: 1;
+}
+
 .trouble .chip {
   min-width: 44px;
   padding: 6px 4px;
@@ -1915,11 +2315,12 @@ select.text-input,
 
 .wind-dial {
   position: relative;
-  width: 168px;
-  height: 168px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--raised-2);
+  border: 6px solid var(--turf-fringe);
+  background: repeating-linear-gradient(94deg, rgb(255 255 255 / 0.09) 0 11px, transparent 11px 22px), var(--turf-rough);
+  box-shadow: 0 -8px 16px -8px rgb(0 0 0 / 0.4) inset;
 }
 
 .wind-center {
@@ -1928,7 +2329,7 @@ select.text-input,
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  color: var(--text-2);
+  color: #f7f4ea;
 }
 
 .wind-arrow {
@@ -1950,7 +2351,7 @@ select.text-input,
   height: 0;
   margin-left: -7px;
   border: 7px solid transparent;
-  border-top: 12px solid var(--accent);
+  border-top: 13px solid #f6c544;
 }
 
 .wind-dir {
@@ -1966,16 +2367,18 @@ select.text-input,
   background: transparent;
   font-size: 12px;
   font-weight: 750;
-  color: var(--text-2);
+  color: #fffdf0;
+  text-shadow: 0 1px 2px rgb(0 20 5 / 0.6);
 }
 
 .wind-dir.on {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: #f6c544;
+  color: #1d2a12;
+  text-shadow: none;
 }
 
 .is-calm .wind-dir {
-  opacity: 0.5;
+  opacity: 0.7;
 }
 
 .live {
@@ -2145,17 +2548,18 @@ select.text-input,
   display: grid;
   gap: 10px;
   padding: 22px 18px;
-  border-radius: 24px;
+  border-radius: var(--radius);
   background: var(--raised);
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
 }
 
 .hcp-number {
   font-family: var(--display);
-  font-size: 96px;
+  font-size: 80px;
   line-height: 0.95;
-  font-weight: 850;
-  letter-spacing: -0.04em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2204,7 +2608,7 @@ select.text-input,
 .ch-result strong {
   font-family: var(--display);
   font-size: 44px;
-  font-weight: 850;
+  font-weight: 800;
   line-height: 1;
 }
 
@@ -2276,7 +2680,7 @@ select.text-input,
   gap: 4px;
   justify-items: center;
   padding: 12px 8px 14px;
-  border-radius: 18px;
+  border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--raised-2);
   text-align: center;
@@ -2295,38 +2699,42 @@ select.text-input,
   width: 100%;
   max-width: 220px;
   height: auto;
+  border-radius: 8px;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 16px, transparent 16px 32px), #3f7a3a;
+  box-shadow: 0 -10px 18px -12px rgb(0 0 0 / 0.5) inset;
 }
 
 .dg-line {
-  stroke: var(--text-3);
+  stroke: rgb(255 253 240 / 0.8);
   stroke-width: 1.5;
 }
 
 .dg-text {
-  fill: var(--text-3);
+  fill: #fffdf0;
   font-size: 11px;
+  font-weight: 600;
 }
 
 .dg-ball {
-  fill: var(--text);
+  fill: #fffdf5;
 }
 
 .dg-golfer {
-  fill: color-mix(in srgb, var(--text) 25%, transparent);
+  fill: rgb(8 32 14 / 0.45);
 }
 
 .dg-head {
-  fill: var(--text-2);
+  fill: #fffdf5;
 }
 
 .dg-phone {
-  fill: none;
-  stroke: var(--accent);
+  fill: #14241a;
+  stroke: #f6c544;
   stroke-width: 2.5;
 }
 
 .dg-ray {
-  stroke: var(--accent);
+  stroke: #f6c544;
   stroke-width: 1.5;
   stroke-dasharray: 3 3;
   fill: none;
@@ -2432,7 +2840,7 @@ select.text-input,
   place-items: center;
   font-family: var(--display);
   font-size: 140px;
-  font-weight: 850;
+  font-weight: 800;
   color: #fff;
   text-shadow: 0 4px 24px rgb(0 0 0 / 0.5);
 }
@@ -2795,10 +3203,8 @@ select.text-input,
   display: grid;
   gap: 10px;
   padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
-  border-radius: 26px 26px 0 0;
-  background: rgb(10 14 12 / 0.86);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  border-radius: 18px 18px 0 0;
+  background: #0c1713;
   max-height: 62dvh;
   overflow-y: auto;
 }
@@ -2818,8 +3224,8 @@ select.text-input,
   font-family: var(--display);
   font-size: 76px;
   line-height: 0.95;
-  font-weight: 850;
-  letter-spacing: -0.04em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2899,7 +3305,7 @@ select.text-input,
 }
 
 .rf .btn.primary {
-  background: #5fd38d;
+  background: #6cce87;
   color: #062112;
 }
 
@@ -3028,7 +3434,7 @@ select.text-input,
   width: 100%;
   max-width: 640px;
   max-height: 94dvh;
-  border-radius: 24px 24px 0 0;
+  border-radius: 18px 18px 0 0;
   background: var(--bg);
   color: var(--text);
   overflow: hidden;
@@ -3060,7 +3466,8 @@ select.text-input,
 }
 
 .sheet-head h2 {
-  font-size: 20px;
+  font-size: 18px;
+  font-family: var(--display);
 }
 
 .sheet-body {
@@ -3509,7 +3916,7 @@ details.card:not([open]) {
   height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -3534,16 +3941,33 @@ details.card:not([open]) {
 }
 
 .shot-bar .distance-input {
-  height: 64px;
-  font-size: 42px;
+  height: 68px;
+  padding: 0 2px 14px;
+  font-size: 34px;
 }
 
 .shot-bar .step.big {
-  height: 64px;
+  width: 100%;
+  height: 68px;
 }
 
-.shot-bar .nudge .chip {
-  min-height: 44px;
+.fine-step {
+  width: 100%;
+  height: 68px;
+  font-size: 17px;
+  background: transparent;
+  color: var(--text-2);
+}
+
+@media (max-width: 350px) {
+  .distance-row {
+    grid-template-columns: 44px 44px minmax(0, 1fr) 44px 44px;
+    gap: 3px;
+  }
+
+  .shot-bar .distance-input {
+    font-size: 25px;
+  }
 }
 
 .anchor {
@@ -3572,7 +3996,7 @@ details.card:not([open]) {
 
 .adj-chips li {
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--raised-2);
   border: 1px solid var(--line);
   font-size: 14px;
@@ -3638,7 +4062,7 @@ details.card:not([open]) {
   align-content: center;
   gap: 1px;
   padding: 6px 12px;
-  border-radius: 13px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--raised-2);
   text-align: left;
@@ -3696,7 +4120,7 @@ details.card:not([open]) {
   grid-template-columns: 1fr 1fr;
   gap: 4px;
   padding: 4px;
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--bg-2);
   border: 1px solid var(--line);
 }
@@ -3704,7 +4128,7 @@ details.card:not([open]) {
 .view-tab {
   min-height: 44px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 9px;
   background: transparent;
   font-size: 16px;
   font-weight: 700;
@@ -3762,7 +4186,7 @@ details.card:not([open]) {
   height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -3930,7 +4354,7 @@ details.card:not([open]) {
 .drill-target {
   font-family: var(--display);
   font-size: 48px;
-  font-weight: 850;
+  font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -3977,7 +4401,7 @@ details.card:not([open]) {
 .drill-score strong {
   font-family: var(--display);
   font-size: 44px;
-  font-weight: 850;
+  font-weight: 800;
   color: var(--text);
   font-variant-numeric: tabular-nums;
   margin-right: 4px;

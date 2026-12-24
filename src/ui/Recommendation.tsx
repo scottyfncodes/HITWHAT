@@ -1,10 +1,14 @@
 /** The answer. Everything else on the Caddie screen exists to feed this card. */
 import { aimText, displayMath, fmtDistance, swingText } from '../core/format';
 import type { ClubDistanceStat } from '../core/shots';
-import type { TargetAdvice } from '../core/strategy';
-import type { CaddieResult, Recommendation as Rec } from '../core/types';
+import type { PinPosition, TargetAdvice } from '../core/strategy';
+import type { CaddieResult, Handedness, Recommendation as Rec, ShotInput } from '../core/types';
 import { distanceLabel, type Units } from '../core/units';
 import { localTake } from '../core/voice';
+import { CourseScene, useLook } from './CourseScene';
+import { flightFor } from './scene/flight';
+import { shotStill } from './scene/stills';
+import { shotSpec } from './scene/world';
 
 const CONFIDENCE_TEXT = { high: 'Confident', medium: 'Good call', low: 'Tough one' } as const;
 
@@ -27,18 +31,24 @@ interface Props {
   clubStat: ClubDistanceStat | null;
   learned: boolean;
   usePersonalLine: boolean;
+  shot: ShotInput;
+  pin: PinPosition | null;
+  handedness: Handedness;
 }
 
-export function RecommendationCard({ result, units, onFocusField, advice, clubStat, learned, usePersonalLine }: Props) {
+export function RecommendationCard({ result, units, onFocusField, advice, clubStat, learned, usePersonalLine, shot, pin, handedness }: Props) {
+  const look = useLook();
   if (result.status !== 'ok') {
     const isInvalid = result.status === 'invalid';
     const text = isInvalid ? result.message : result.prompt;
     return (
       <section class={`hero hero-empty${isInvalid ? ' hero-invalid' : ''}`} aria-live="polite" data-testid="recommendation" aria-label="Caddie recommendation">
-        <p class="hero-kicker">{isInvalid ? 'Check that number' : 'What should I hit?'}</p>
-        <p class="hero-ask" role={isInvalid ? 'alert' : undefined}>
-          {text}
-        </p>
+        <CourseScene still={shotStill(look)} focus={0.5} wind={shot.wind} pin={pin} ball class="shot-view shot-view-empty">
+          <p class="hero-kicker">{isInvalid ? 'Check that number' : 'What should I hit?'}</p>
+          <p class="hero-ask" role={isInvalid ? 'alert' : undefined}>
+            {text}
+          </p>
+        </CourseScene>
         {result.field === 'clubs' && (
           <button type="button" class="btn" onClick={() => onFocusField('settings')}>
             Open your bag
@@ -47,7 +57,7 @@ export function RecommendationCard({ result, units, onFocusField, advice, clubSt
       </section>
     );
   }
-  return <Answer rec={result} units={units} advice={advice} clubStat={clubStat} learned={learned} usePersonalLine={usePersonalLine} />;
+  return <Answer rec={result} units={units} advice={advice} clubStat={clubStat} learned={learned} usePersonalLine={usePersonalLine} pin={pin} handedness={handedness} />;
 }
 
 function personalLine(rec: Rec, stat: ClubDistanceStat | null, learned: boolean, units: Units): string | null {
@@ -57,7 +67,8 @@ function personalLine(rec: Rec, stat: ClubDistanceStat | null, learned: boolean,
   return learned ? `Using your recent ${club} average of ${n} (${stat.count} shots).` : `Your recent ${club} average is ${n}.`;
 }
 
-function Answer({ rec, units, advice, clubStat, learned, usePersonalLine }: Omit<Props, 'result' | 'onFocusField'> & { rec: Rec }) {
+function Answer({ rec, units, advice, clubStat, learned, usePersonalLine, pin, handedness }: Omit<Props, 'result' | 'onFocusField' | 'shot'> & { rec: Rec }) {
+  const look = useLook();
   const unit = distanceLabel(units.distance);
   const { total, distance, rows } = displayMath(rec, units);
   const personal = usePersonalLine ? personalLine(rec, clubStat, learned, units) : null;
@@ -65,20 +76,23 @@ function Answer({ rec, units, advice, clubStat, learned, usePersonalLine }: Omit
   const line = strategic ? [advice!.aim, advice!.why, personal].filter(Boolean).join(' ') : [localTake(rec, units), personal].filter(Boolean).join(' ');
   return (
     <section class="hero" aria-live="polite" data-testid="recommendation" aria-label="Caddie recommendation">
-      <div class="hero-top">
-        <p class="hero-distance">
-          <strong>{distance}</strong> {unit.toUpperCase()}
-          {total !== distance && <span> · plays {total}</span>}
+      <CourseScene still={shotStill(look)} live={shotSpec(rec.input, look)} focus={0.5} wind={rec.input.wind} pin={pin} ball flight={flightFor(rec, handedness)} class="shot-view">
+        <div class="hero-top">
+          <p class="hero-distance">
+            <strong>{distance}</strong> {unit.toUpperCase()}
+            {total !== distance && <span> · plays {total}</span>}
+          </p>
+          <span class={`pill conf-${rec.confidence}`}>{CONFIDENCE_TEXT[rec.confidence]}</span>
+        </div>
+        <h2 class={`hero-club${rec.club.name.length > 8 ? ' long' : ''}`} data-testid="club">
+          {rec.club.name}
+        </h2>
+        <p class="hero-swing" data-testid="swing">
+          {swingText(rec)}
+          {rec.swing === 'partial' && rec.swingPct !== undefined && ` · ~${Math.round(rec.swingPct * 100)}%`}
         </p>
-        <span class={`pill conf-${rec.confidence}`}>{CONFIDENCE_TEXT[rec.confidence]}</span>
-      </div>
-      <h2 class="hero-club" data-testid="club">
-        {rec.club.name}
-      </h2>
-      <p class="hero-swing" data-testid="swing">
-        {swingText(rec)}
-        {rec.swing === 'partial' && rec.swingPct !== undefined && ` · ~${Math.round(rec.swingPct * 100)}%`}
-      </p>
+        <p class="scene-note" aria-hidden="true">Drawn from your conditions. Not a map of this hole.</p>
+      </CourseScene>
       <p class="hero-take" data-testid="local-take">
         “{line}”
       </p>

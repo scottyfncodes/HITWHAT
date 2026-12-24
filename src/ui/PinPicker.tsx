@@ -25,7 +25,8 @@ export function PinPicker({ value, onChange }: { value: PinPosition | null; onCh
               >
                 {on && (
                   <svg viewBox="0 0 20 24" width="18" height="22" aria-hidden="true">
-                    <path d="M5 23V2l12 5-12 5" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M5 23V2" stroke="#f7f4ea" stroke-width="2" stroke-linecap="round" />
+                    <path d="M6 2l12 4.5L6 11z" fill="currentColor" />
                   </svg>
                 )}
               </button>

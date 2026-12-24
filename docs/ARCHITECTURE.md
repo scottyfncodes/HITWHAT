@@ -86,6 +86,18 @@ club).
   hand-path indicator (down the line). Anything the angle can't support is returned as "Not measured".
 - Tendencies: an issue present in 3+ of the last 6 swings where that check was measured.
 
+## Course scenes (`ui/CourseScene.tsx`, `ui/scene/`)
+
+- `shader.ts` is one raymarched golf hole. `world.ts` (pure) says how a shot, a green or the home view maps to it,
+  and where any point lands on screen, so the flag and ball drawn on top sit on the ground.
+- The home, hole and summary pictures are baked stills (`npm run scenes` writes `ui/scenes/*.webp`). Bake again
+  after changing the shader or `stills.ts`.
+- On the Caddie the still shows first, then `worker.ts` draws the actual shot once and it fades in. No worker canvas,
+  no graphics chip, or a trial patch that takes too long: the still stays.
+- `overlay.ts` paints flag, ball, flight and grass on a 2D canvas at 30 fps. It rests after 14 s, stops off screen,
+  and holds still under reduced motion.
+- The picture shows the conditions entered, not the real hole, and says so.
+
 ## Persistence
 
 All reads are sanitised field by field (`state/*.ts`), so old or corrupt data degrades to defaults. Private-mode

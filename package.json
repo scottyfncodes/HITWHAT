@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "icons": "node scripts/build-icons.mjs",
+    "scenes": "node scripts/build-scenes.mjs",
     "check": "npm run typecheck && npm test && npm run build && npm run test:e2e"
   },
   "license": "UNLICENSED",

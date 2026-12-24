@@ -4,7 +4,9 @@ import { scoreDifferential } from '../core/handicap';
 import { holeNumber, roundPar, roundPars, toParText, type Round } from '../core/round';
 import { summarizeRound } from '../core/stats';
 import { useApp } from './context';
-import { Icon, longDate, Stat } from './kit';
+import { CourseScene, useLook } from './CourseScene';
+import { Icon, longDate, ScoreMark, Stat } from './kit';
+import { greenStill } from './scene/stills';
 import { TeeEditor } from './TeeEditor';
 
 export function RoundSummaryView({ roundId, onClose }: { roundId: string; onClose: () => void }) {
@@ -80,9 +82,11 @@ function PlayedSummary({ r, history }: { r: Round; history: Round[] }) {
   return (
     <>
       <section class="summary-hero">
-        <p class="eyebrow">
-          {r.courseName} · {longDate(r.date)}
-        </p>
+        <CourseScene still={greenStill(useLook(), 2)} focus={0.95} label={String(holeNumber(r, r.holeCount - 1))} class="summary-scene">
+          <p class="eyebrow">
+            {r.courseName} · {longDate(r.date)}
+          </p>
+        </CourseScene>
         <div class="summary-score">
           <strong data-testid="summary-score">{s.score}</strong>
           <span>
@@ -147,7 +151,7 @@ function PlayedSummary({ r, history }: { r: Round; history: Round[] }) {
                 const d = h.strokes === null ? null : h.strokes - (pars[n * 9 + i] ?? 4);
                 return (
                   <span role="cell" key={i} class={d === null ? '' : d < 0 ? 'under' : d === 0 ? '' : d === 1 ? 'over' : 'over2'}>
-                    {h.strokes ?? '·'}
+                    <ScoreMark strokes={h.strokes} par={pars[n * 9 + i] ?? 4} />
                   </span>
                 );
               })}
