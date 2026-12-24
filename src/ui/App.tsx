@@ -67,7 +67,8 @@ export function App() {
     if (golf.rounds.length) void requestPersistence();
   }, [golf.rounds.length > 0]);
 
-  useEffect(() => {
+  // Before paint: a link followed in the first moments would otherwise be missed.
+  useLayoutEffect(() => {
     const onHash = () => setTab(tabFromHash());
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -78,6 +79,14 @@ export function App() {
     if (profile.theme === 'auto') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', profile.theme);
   }, [profile.theme]);
+
+  // The bar lies over the course picture until the page scrolls under it.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
 
   const go = useCallback((t: Tab) => {
     if (location.hash !== `#${t}`) history.pushState(null, '', `#${t}`);
@@ -141,7 +150,7 @@ export function App() {
   return (
     <AppContext.Provider value={state}>
       <div class="app">
-        <header class="topbar">
+        <header class={`topbar${scrolled ? ' scrolled' : ''}`}>
           <Wordmark />
           {active && live && tab !== 'round' && (
             <button type="button" class="round-pill" onClick={() => go('round')} data-testid="round-pill">

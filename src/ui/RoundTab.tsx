@@ -1,5 +1,5 @@
 /** ROUND: the heart of the app. Start, score hole by hole with feedback, finish with a summary. */
-import { useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { fmtDistance } from '../core/format';
 import {
   holeFeedback,
@@ -24,8 +24,11 @@ import { distanceLabel } from '../core/units';
 import { AddScoreSheet } from './AddScore';
 import { BackupReminder } from './BackupReminder';
 import { useApp } from './context';
-import { Empty, Icon, longDate, shortDate } from './kit';
+import { CourseScene, useLook } from './CourseScene';
+import { Empty, Icon, longDate, ScoreMark, shortDate } from './kit';
 import { RoundSummaryView } from './RoundSummary';
+import { HOME_SHOT } from './scene/flight';
+import { greenStill, homeStill } from './scene/stills';
 import { ShotTracker } from './ShotTracker';
 import { StartRound } from './StartRound';
 
@@ -43,12 +46,17 @@ function RoundHome({ onOpen }: { onOpen: (id: string) => void }) {
   const [adding, setAdding] = useState(false);
   const done = golf.rounds.filter((r) => r.status === 'complete').sort((a, b) => b.date - a.date);
   const stats = playerStats(golf.rounds);
+  const look = useLook();
 
   return (
     <div class="stack">
       <section class="hero-start">
-        <p class="eyebrow">{done.length ? 'Ready for the next one?' : 'Ready to play?'}</p>
-        <h1>{done.length ? 'Start a round' : 'Play a round with your caddie'}</h1>
+        <CourseScene still={homeStill(look)} focus={0.3} flight={HOME_SHOT} ball class="scene-page">
+          <div class="scene-title">
+            <p class="eyebrow">{done.length ? 'Ready for the next one?' : 'Ready to play?'}</p>
+            <h1>{done.length ? 'Start a round' : 'Play a round with your caddie'}</h1>
+          </div>
+        </CourseScene>
         <p class="lede">Score each hole in a couple of taps. HitWhat gives feedback as you go and learns your game.</p>
         <button type="button" class="btn primary wide" onClick={() => setStarting(true)} data-testid="start-round">
           <Icon name="flag" size={22} /> Start a round
@@ -124,6 +132,9 @@ function RoundHome({ onOpen }: { onOpen: (id: string) => void }) {
   );
 }
 
+/** Blows the flag left, into the gap between the hole number and the running score. */
+const HEADER_BREEZE = { speedMph: 9, fromDeg: 75 };
+
 function ActiveRound({ round, onFinished }: { round: Round; onFinished: (id: string) => void }) {
   const { updateGolf, profile, units, go, setShot } = useApp();
   const [feedback, setFeedback] = useState<{ idx: number; fb: HoleFeedback } | null>(null);
@@ -138,6 +149,15 @@ function ActiveRound({ round, onFinished }: { round: Round; onFinished: (id: str
   const si = holeStrokeIndex(round, idx);
   const totals = roundTotals(round);
   const isLast = idx === round.holeCount - 1;
+  const look = useLook();
+  const under = h.strokes !== null && h.strokes < par;
+  const strip = useRef<HTMLElement>(null);
+  // Keep the hole being played in the middle of the strip.
+  useLayoutEffect(() => {
+    const el = strip.current!;
+    const dot = el.children[idx] as HTMLElement;
+    el.scrollLeft += dot.getBoundingClientRect().left - el.getBoundingClientRect().left - (el.clientWidth - dot.offsetWidth) / 2;
+  }, [idx]);
 
   const patchRound = (fn: (r: Round) => Round) => updateGolf((g) => ({ ...g, rounds: g.rounds.map((r) => (r.id === round.id ? fn(r) : r)) }));
   const patchHole = (patch: Partial<HoleScore>) => patchRound((r) => ({ ...r, holes: r.holes.map((x, i) => (i === idx ? { ...x, ...patch } : x)) }));
@@ -150,6 +170,7 @@ function ActiveRound({ round, onFinished }: { round: Round; onFinished: (id: str
   const finish = () => {
     patchRound((r) => ({ ...r, status: 'complete' }));
     onFinished(round.id);
+    window.scrollTo({ top: 0 });
   };
 
   const saveHole = () => {
@@ -173,35 +194,45 @@ function ActiveRound({ round, onFinished }: { round: Round; onFinished: (id: str
 
   return (
     <div class="stack round-active">
-      <header class="hole-head">
-        <div>
-          <p class="eyebrow">
-            {round.courseName} · {round.tee.name}
-          </p>
-          <h1 class="hole-number" data-testid="hole-number">
-            Hole {number}
-          </h1>
-          <p class="hole-meta">
-            Par {par}
-            {yards !== null && ` · ${fmtDistance(yards, units)} ${distanceLabel(units.distance)}`}
-            {si !== null && ` · Index ${si}`}
-          </p>
-        </div>
-        <div class="hole-score" data-testid="running-score">
-          <span class="stat-label">Score</span>
-          <strong>{totals.holesPlayed ? toParText(totals.toPar) : 'E'}</strong>
-          <small>{totals.holesPlayed ? `thru ${totals.holesPlayed} · ${totals.strokes}` : 'not started'}</small>
-        </div>
-      </header>
+      <CourseScene
+        key={idx}
+        still={greenStill(look, idx < round.holeCount / 3 ? 0 : idx < (round.holeCount * 2) / 3 ? 1 : 2)}
+        focus={0.85}
+        wind={HEADER_BREEZE}
+        label={String(number)}
+        holed={h.strokes === null ? null : { key: `${idx}-${h.strokes}`, under }}
+        class="scene-page scene-hole"
+      >
+        <header class="hole-head">
+          <div>
+            <p class="eyebrow">
+              {round.courseName} · {round.tee.name}
+            </p>
+            <h1 class="hole-number" data-testid="hole-number">
+              Hole {number}
+            </h1>
+            <p class="hole-meta">
+              Par {par}
+              {yards !== null && ` · ${fmtDistance(yards, units)} ${distanceLabel(units.distance)}`}
+              {si !== null && ` · Index ${si}`}
+            </p>
+          </div>
+          <div class="hole-score" data-testid="running-score">
+            <span class="stat-label">Score</span>
+            <strong>{totals.holesPlayed ? toParText(totals.toPar) : 'E'}</strong>
+            <small>{totals.holesPlayed ? `thru ${totals.holesPlayed} · ${totals.strokes}` : 'not started'}</small>
+          </div>
+        </header>
+      </CourseScene>
 
-      <nav class="hole-strip" aria-label="Holes">
+      <nav class="hole-strip" aria-label="Holes" ref={strip}>
         {round.holes.map((x, i) => {
           const d = x.strokes !== null ? x.strokes - (pars[i] ?? 4) : null;
           const cls = d === null ? '' : d < 0 ? ' under' : d === 0 ? ' even' : d === 1 ? ' over' : ' over2';
           return (
             <button key={i} type="button" class={`hole-dot${cls}${i === idx ? ' on' : ''}`} aria-label={`Hole ${holeNumber(round, i)}${x.strokes !== null ? `, ${x.strokes}` : ''}`} aria-current={i === idx ? 'step' : undefined} onClick={() => goTo(i)}>
               <small>{holeNumber(round, i)}</small>
-              <span>{x.strokes ?? '·'}</span>
+              <ScoreMark strokes={x.strokes} par={pars[i] ?? 4} />
             </button>
           );
         })}
@@ -231,7 +262,7 @@ function ActiveRound({ round, onFinished }: { round: Round; onFinished: (id: str
         <div class="score-pick" role="radiogroup" aria-label="Strokes">
           {quick.map((n) => (
             <button key={n} type="button" role="radio" aria-checked={h.strokes === n} class={`score-btn${h.strokes === n ? ' on' : ''}${n === par ? ' is-par' : ''}`} onClick={() => patchHole({ strokes: n })}>
-              {n}
+              <ScoreMark strokes={n} par={par} />
             </button>
           ))}
         </div>

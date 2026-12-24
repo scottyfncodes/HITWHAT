@@ -85,6 +85,7 @@ npm run dev            # http://localhost:5173
 npm test               # unit tests
 npm run test:e2e       # Playwright (builds and serves the production bundle)
 npm run check          # typecheck + unit + build + e2e
+npm run scenes         # bake the course pictures again (after changing the scene shader)
 ```
 
 Camera, compass and GPS need https (or localhost). To try them on a phone, deploy or use a tunnel to `npm run preview`.
